@@ -132,6 +132,8 @@ server=10.0.2.3
 DNS
 ifreload -a || systemctl restart networking
 systemctl enable networking
+# The first start is over. From now on nothing may write the network's files again but Proxmox.
+touch /etc/cloud/cloud-init.disabled
 systemctl enable --now home-network dnsmasq
 systemctl restart dnsmasq
 # The two storages of a usual installation: one for files, one (LVM-thin) for disks.
